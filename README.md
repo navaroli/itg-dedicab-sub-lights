@@ -22,15 +22,9 @@ Non-destructive, 3D-printed addressable RGBW LED replacement for the stock high-
 
 ## Overview & Key Features
 
-- **100% Reversible & MK6 + R21 Compatible:** Reuses the stock subwoofer neon screw holes (zero drilling) and boots straight into `stock_itg` with the hardware bass gate enabled (`IO33` via an optically isolated `PC817`), so even an original MK6 + R21 setup blinks the subs in sync with the game's bass channel out of the box.
-- **Zero-Support 3D-Printed Hardware:**
-  - Compact **290 mm OD** 6-piece sliding-dovetail LED ring (`3×` tabbed + `3×` plain arcs; all 6 arcs fit on a single Bambu Lab A1 Mini 180×180 mm plate).
-  - **2D-adjustable standoffs (v3)** with a universal slotted clamping bar so you can dial each ring dead-center over the woofer despite cabinet-to-cabinet screw-hole tolerances.
-- **Custom ESP32 WLED `v16.0.1` + `itg_subs` Firmware:**
-  - Independent `left` (P1) / `right` (P2) segment control over HTTP (`POST /json/state`) and low-latency **UDP port `21327`**.
-  - Instant `<5 ms` pixel blackout/restore gated by the cabinet's 12V neon signal (zero relay clicking, zero flash wear).
-  - Live RAM-only theme colors (`col`), song-tempo BPM sync (`bpm`/`beats`), master brightness (`bri`), WS2814 color calibration (`cal`/`col_norm`/`col_gamma`), and timed `game_event` overlays (`song_start`, `FC`, `FEC`, `FFC`, `thumbs_up`, `thumbs_down`, `toasty`, `personal_best`, `machine_record`) with automatic restoration.
-  - Firmware source lives in [`navaroli/WLED` (`itg-subs-16.0.1`)](https://github.com/navaroli/WLED/tree/itg-subs-16.0.1).
+- **Reversible & Drop-In Compatible:** Reuses the stock subwoofer mounting holes (no drilling) and blinks in sync with the cabinet's bass signal on boot, so stock MK6/R21 setups continue working out of the box.
+- **Zero-Support 3D-Printed Mounts:** Modular interlocking LED rings and adjustable standoffs designed to fit small print beds and handle cabinet-to-cabinet screw-hole tolerances.
+- **Custom WLED ESP32 Firmware:** Adds instant optically isolated bass gating, independent left/right subwoofer control over HTTP and UDP, live theme-color and BPM syncing, and timed celebration animations for ITGMania / Simply Love / score servers. Firmware source lives in [`navaroli/WLED`](https://github.com/navaroli/WLED).
 
 ---
 
@@ -50,15 +44,16 @@ Non-destructive, 3D-printed addressable RGBW LED replacement for the stock high-
 
 ## Bill of Materials (BOM)
 
-| Qty | Part | Spec / Notes |
+| Qty | Part | Notes |
 | --- | --- | --- |
-| 1 | **GLEDOPTO `GL-C-016WL-D`** | ESP32 WLED controller (24V DC input, dual outputs on `GPIO 16` / `GPIO 2`, onboard relay on `GPIO 12`, onboard I2S mic, exposed `IO33` / `3.3V` / `GND`). Ships with WLED preinstalled for easy OTA flashing. |
-| 2 | **24V `WS2814` COB RGBW LED Strips** | 10 mm strip width, `WRGB` physical channel order, **12 addressable IC segments per ring** (12 × 71 mm ≈ 852 mm around the ~911 mm ring circumference, leaving a clean ~59 mm wire-exit gap at 12 o'clock). |
-| 1 | **`PC817` 1-Channel Optocoupler Isolation Module** | 3.6–30V input rated; optically isolates the cabinet's 12V neon signal from the ESP32's 3.3V `IO33` logic pin. |
-| 1 | **24V DC Power Supply (≥ 2.5A)** | Rated for your cabinet's mains voltage (110–120V or universal 100–240V input) to power the `GL-C-016WL-D` and both 24V WS2814 strips. |
-| 1 *(optional)* | **IEC C14 → 3-Outlet US Power Strip** *(110–120V US cabs only)* | Clean, reversible alternative to wiring into the cabinet's 120V barrier strip: e.g. **`Conntek Power Strip 125V 7-1/2-Inch Housing IEC C14 to U.S 3 Prong Power Strip 3 Outlets with AC Adapter Space, Black`**. **Strictly for 110–120V US wall/cabinet circuits — do NOT use on 220–240V cabinets (such as most PIU cabs).** |
-| 6 | **M4×16 Screws** *(or stock neon screws)* | Secures the 2D-adjustable standoffs + clamping bars into the stock woofer-box screw holes (3 per speaker). |
-| 6+ | **Small Zip Ties (2.5–3.6 mm wide)** | Threads through each standoff's horizontal zip-tie tunnel to lock the ring tabs firmly without crowding the LED strip. |
+| 1 | **GLEDOPTO `GL-C-016WL-D`** | 24V ESP32 WLED controller (ships with WLED preinstalled for easy OTA flashing). |
+| 2 | **24V `WS2814` COB RGBW LED Strips** | **10 mm wide**, **~852 mm (~33.5 in) per sub** (12 cuttable IC segments around the ring). |
+| 1 | **`PC817` 1-Channel Optocoupler Module** | 3.6–30V input rated; isolates the cabinet's 12V JAMMA neon signal from the ESP32. |
+| 1 | **24V DC Power Supply (≥ 2.5A)** | Rated for your cabinet's mains voltage to power the controller and both LED strips. |
+| 2 *(optional)* | **3-Pin LED Extension Cables** | Makes routing from the controller to each sub much cleaner (**6 ft** extension cables worked well). |
+| 1 *(optional)* | **IEC C14 → 3-Outlet US Power Strip** *(110–120V US cabs only)* | Reversible alternative to wiring into the cabinet's 120V bus: e.g. **`Conntek Power Strip 125V 7-1/2-Inch Housing IEC C14 to U.S 3 Prong Power Strip 3 Outlets with AC Adapter Space, Black`**. **Strictly for 110–120V US circuits — do NOT use on 220–240V cabinets (such as most PIU cabs).** |
+| 6 | **M4×16 Screws** *(or stock neon screws)* | Mounts the standoffs and clamping bars into the stock woofer-box holes (3 per sub). |
+| 6+ | **Small Zip Ties (2.5–3.6 mm wide)** | Locks the ring tabs onto the standoffs through each standoff's zip-tie tunnel. |
 
 > [!WARNING]
 > **Power Source Note:** Plug the 24V power adapter into your cabinet's switched AC mains bus (or a properly voltage-rated inline IEC C14 power strip on a 110–120V US cabinet). Do **not** power a grounded or higher-load 24V power brick from an ungrounded marquee E26 light-socket plug adapter.
@@ -115,20 +110,23 @@ python3 3d_prints/scripts/generate_standoffs_2d_v3.py
 
 ## Wiring Overview
 
+> [!TIP]
+> **Strongly Recommended:** Flash the firmware, upload presets, and bench-test your controller + LED strips **outside the cabinet first** (see [Bench-Test Before Installing](#bench-test-before-installing)) before disconnecting stock hardware or routing wires inside the cabinet.
+
 ```mermaid
 flowchart LR
     PSU["24V DC PSU (>= 2.5A)<br/>Switched 110-120V Bus or<br/>125V C14 Strip (US 120V Only)"] -->|"24V / GND"| CTRL["GLEDOPTO GL-C-016WL-D<br/>(ESP32 WLED + itg_subs)"]
     CTRL -->|"Output 1: GPIO 16<br/>(12 ICs, Left / CCW)"| L["Left Sub Strip<br/>24V WS2814 RGBW"]
     CTRL -->|"Output 2: GPIO 2<br/>(12 ICs, Right / CW)"| R["Right Sub Strip<br/>24V WS2814 RGBW"]
-    IO["BrokeIO / JAMMA<br/>12V Neon Signal"] -->|"INPUT +/-"| OPTO["PC817 1CH<br/>Optocoupler Module"]
-    OPTO -->|"VCC -> 3.3V<br/>OUT -> IO33<br/>GND -> GND"| CTRL
+    IO["JAMMA<br/>12V Neon Signal"] -->|"INPUT +/-"| OPTO["PC817 1CH<br/>Optocoupler Module"]
+    OPTO -->|"OUT -> IO33<br/>GND -> GND"| CTRL
 ```
 
 1. **Disconnect stock neon power first:** Unplug cabinet mains, confirm power is off, and reversibly disconnect + cap the AC feed going into the stock high-voltage neon transformer.
 2. **Isolate the 12V bass neon signal via `PC817`:**
-   - **Input side (12V cab side):** Tap the BrokeIO / JAMMA 12V neon output to `PC817 INPUT +` / `INPUT -`. *(Verify the PC817's onboard indicator LED blinks when the game drives the bass neon output.)*
-   - **Output side (3.3V ESP32 side):** Connect `VCC` → `3.3V`, `OUT` → `IO33`, and `GND` → `GND` on the `GL-C-016WL-D`. *(The PC817 pulls `IO33` LOW when the 12V neon signal is ON, matching `activeLow = true` in WLED.)*
-3. **LED strips & 24V power:** Connect the Left sub strip to **Output 1 (`GPIO 16`)**, the Right sub strip to **Output 2 (`GPIO 2`)**, and power the `GL-C-016WL-D` from your 24V DC PSU.
+   - **Input side (12V cab side):** Tap the JAMMA 12V neon output to `PC817 INPUT +` / `INPUT -`. *(Verify the PC817's onboard indicator LED blinks when the game drives the bass neon output.)*
+   - **Output side (ESP32 side):** Connect `OUT` → `IO33` and `GND` → `GND` on the `GL-C-016WL-D`. *(In my setup, connecting `VCC` to `3.3V` on the PC817 module was not needed—the ESP32's internal pull-up on `IO33` holds the line HIGH while the PC817 pulls `IO33` LOW when the 12V neon signal is ON, matching `activeLow = true` in WLED. If your specific PC817 breakout requires a pull-up rail, connect `VCC` to `3.3V`.)*
+3. **LED strips & 24V power:** Connect the Left sub strip to **Output 1 (`GPIO 16`)**, the Right sub strip to **Output 2 (`GPIO 2`)** (using optional 6 ft extension cables if needed), and power the `GL-C-016WL-D` from your 24V DC PSU.
 
 ---
 
@@ -146,10 +144,10 @@ The prebuilt production OTA binary is included in [`firmware/WLED_16.0.1_ESP32_I
 
 ### 2. Configure WLED Hardware Settings
 
-Configure these settings manually in the WLED web UI (no `cfg.json` is shipped so you don't inherit someone else's Wi-Fi or LAN settings):
+Configure these settings manually in the WLED web UI:
 
 - **Config → LED Preferences:**
-  - **Maximum Current:** `2000 mA` (auto brightness limiter)
+  - **Maximum Current:** Set based on your 24V power adapter's rating (for example, `2000 mA` for a 2.5A supply, leaving headroom below the adapter's max output)
   - **LED Output 1 (Left Sub):** Type `SK6812/WS2814 RGBW`, Color Order **`BRG`** + **`Swap: W & G`**, Length `12`, GPIO `16`
   - **LED Output 2 (Right Sub):** Type `SK6812/WS2814 RGBW`, Color Order **`BRG`** + **`Swap: W & G`**, Start `12`, Length `12`, GPIO `2`
   - **Relay GPIO:** `12` (**Invert** checked)
@@ -170,7 +168,40 @@ Configure these settings manually in the WLED web UI (no `cfg.json` is shipped s
 2. Open `http://<wled-ip>/edit` (WLED's built-in file manager) and upload:
    - [`wled_config/palette0.json`](wled_config/palette0.json) (`~ Custom 0 ~`, used by `music_select`)
    - [`wled_config/palette1.json`](wled_config/palette1.json) (`~ Custom 1 ~`, used by `eval`)
-3. Reboot the ESP32 and verify it boots into `stock_itg` (`io_toggle: true`). You can bench-test the bass gate without a cabinet using **Config → Usermods → ITGSubs → IO33 Simulation** (Manual On/Off or BPM oscillator; automatically resets to OFF on reboot).
+3. Reboot the ESP32 and verify it boots into `stock_itg` (`io_toggle: true`).
+
+---
+
+## Bench-Test Before Installing
+
+> [!IMPORTANT]
+> **Test everything end-to-end on a desk before mounting anything in your cabinet.** Verifying power, strip color order, left/right direction, presets, and API control outside the cab makes troubleshooting dramatically easier and safer.
+
+1. Connect the 24V PSU, `GL-C-016WL-D`, and both WS2814 LED strips on a workbench (no cabinet or PC817 needed yet).
+2. **Test the hardware bass gate in software:** In WLED, open **Config → Usermods → ITGSubs → IO33 Simulation** and toggle **Manual On/Off** or set a **BPM Cycle** (e.g. `140 BPM`) to confirm both strips blink cleanly without relay clicking *(automatically resets to OFF on reboot)*.
+3. **Test visuals & animations with `curl`** (replace `<wled-ip>` with your controller's IP):
+
+```bash
+# 1. Inspect current itg_subs state
+curl -s http://<wled-ip>/json/state | jq .itg_subs
+
+# 2. Switch both subs to menu animation with a custom theme color
+curl -X POST http://<wled-ip>/json/state \
+  -H 'Content-Type: application/json' \
+  -d '{"itg_subs":{"preset":"music_select","io_toggle":false,"col":"#FF3B8B"}}'
+
+# 3. Trigger a timed per-side celebration (left = FC, right = FFC for 6 seconds)
+curl -X POST http://<wled-ip>/json/state \
+  -H 'Content-Type: application/json' \
+  -d '{"itg_subs":{"left":{"game_event":"FC","sec":6},"right":{"game_event":"FFC","sec":6}}}'
+
+# 4. Return both subs to stock ITG bass-gated gameplay mode
+curl -X POST http://<wled-ip>/json/state \
+  -H 'Content-Type: application/json' \
+  -d '{"itg_subs":{"preset":"stock_itg","io_toggle":true}}'
+```
+
+4. Confirm red, green, blue, and gold (`FEC`) render accurately (not swapped channels)—if colors look off, double-check **Color Order (`BRG` + `Swap: W & G`)** in WLED LED Preferences before mounting the strips to the rings.
 
 ---
 

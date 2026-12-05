@@ -17,7 +17,7 @@ Integration guide for controlling the custom WLED `v16.0.1` + `itg_subs` subwoof
 
 - `"left"` → WLED Segment `0` (**P1 / Left Sub**, `GPIO 16`, 12 ICs, mounted CCW)
 - `"right"` → WLED Segment `1` (**P2 / Right Sub**, `GPIO 2`, 12 ICs, mounted CW)
-- **Hardware Bass Gate (`IO33`):** BrokeIO / JAMMA 12V neon output → `PC817` optocoupler → ESP32 `IO33`. When `io_toggle: true` (and no `game_event` is active), `itg_subs` instantaneously (`<5 ms`) blacks out/restores pixels in sync with the game's bass neon signal with zero relay clicking.
+- **Hardware Bass Gate (`IO33`):** JAMMA 12V neon output → `PC817` optocoupler → ESP32 `IO33`. When `io_toggle: true` (and no `game_event` is active), `itg_subs` instantaneously (`<5 ms`) blacks out/restores pixels in sync with the game's bass neon signal with zero relay clicking.
 
 ---
 
