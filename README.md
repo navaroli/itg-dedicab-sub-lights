@@ -30,15 +30,14 @@ Non-destructive, 3D-printed addressable RGBW LED replacement for the stock high-
 
 ## Photos / Showcase
 
-<!-- Add photos into docs/images/ and uncomment the lines below -->
-> [!NOTE]
-> *Photos coming soon — drop install shots into `docs/images/` (e.g. `finished_subs.jpg`, `ring_and_standoffs.jpg`, `wiring_layout.jpg`) and uncomment the image embeds in this section.*
-
-<!--
+**Finished Subwoofer LEDs**
 ![Finished Subwoofer LEDs](docs/images/finished_subs.jpg)
+
+**3D-Printed Rings & 2D Standoffs Mounted in Speaker Boxes** *(shown with stock neon tubes resting in front for comparison before removal)*
 ![3D-Printed Ring and 2D Standoffs](docs/images/ring_and_standoffs.jpg)
+
+**Controller (`GL-C-016WL-D`) & `PC817` Wiring Layout**
 ![Controller and PC817 Wiring Layout](docs/images/wiring_layout.jpg)
--->
 
 ---
 
