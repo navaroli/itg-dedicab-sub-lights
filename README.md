@@ -177,9 +177,10 @@ Configure these settings manually in the WLED web UI:
 > [!IMPORTANT]
 > **Test everything end-to-end on a desk before mounting anything in your cabinet.** Verifying power, strip color order, left/right direction, presets, and API control outside the cab makes troubleshooting dramatically easier and safer.
 
-1. Connect the 24V PSU, `GL-C-016WL-D`, and both WS2814 LED strips on a workbench (no cabinet or PC817 needed yet).
-2. **Test the hardware bass gate in software:** In WLED, open **Config → Usermods → ITGSubs → IO33 Simulation** and toggle **Manual On/Off** or set a **BPM Cycle** (e.g. `140 BPM`) to confirm both strips blink cleanly without relay clicking *(automatically resets to OFF on reboot)*.
-3. **Test visuals & animations with `curl`** (replace `<wled-ip>` with your controller's IP):
+1. Connect the 24V PSU, `GL-C-016WL-D`, and both WS2814 LED strips on a workbench.
+2. **Test the hardware bass gate in software (no PC817 needed yet):** In WLED, open **Config → Usermods → ITGSubs → IO33 Simulation** and toggle **Manual On/Off** or set a **BPM Cycle** (e.g. `140 BPM`) to confirm both strips blink cleanly without relay clicking *(automatically resets to OFF on reboot)*.
+3. **Test the `PC817` optocoupler end-to-end with a 9V battery:** Turn **IO33 Simulation** back OFF, wire the `PC817` output (`OUT → IO33`, `GND → GND`) to the controller, put the lights in `stock_itg` (`io_toggle: true`), and briefly touch a standard **9V battery** to the `PC817` `INPUT +` / `INPUT -` terminals (observing polarity). The PC817's onboard indicator LED should light up and both LED strips should immediately turn **ON** while connected and **OFF** when released—proving the full hardware bass-gate path before touching your cabinet.
+4. **Test visuals & animations with `curl`** (replace `<wled-ip>` with your controller's IP):
 
 ```bash
 # 1. Inspect current itg_subs state
@@ -201,7 +202,7 @@ curl -X POST http://<wled-ip>/json/state \
   -d '{"itg_subs":{"preset":"stock_itg","io_toggle":true}}'
 ```
 
-4. Confirm red, green, blue, and gold (`FEC`) render accurately (not swapped channels)—if colors look off, double-check **Color Order (`BRG` + `Swap: W & G`)** in WLED LED Preferences before mounting the strips to the rings.
+5. Confirm red, green, blue, and gold (`FEC`) render accurately (not swapped channels)—if colors look off, double-check **Color Order (`BRG` + `Swap: W & G`)** in WLED LED Preferences before mounting the strips to the rings.
 
 ---
 
