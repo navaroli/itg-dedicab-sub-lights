@@ -1,4 +1,4 @@
-# Source: https://github.com/navaroli/WLED/tree/itg-subs-16.0.1 (commit 886e50cc)
+# Source: https://github.com/navaroli/WLED/tree/itg-subs-16.0.1 (commit c0afee66)
 # Target: PlatformIO env:itg_subs_esp32 (production ESP32 OTA binary)
 # License: EUPL v1.2 (upstream WLED v16.0.1)
-fec9d4b56d5a8fdd1896a70a5b10e9dde394ba836494378723627f9dec7a7b9e  WLED_16.0.1_ESP32_ITG_SUBS.bin
+15708b8b97721595d97cfed14ebe9018ee0cc443967211927784e426e9037ac9  WLED_16.0.1_ESP32_ITG_SUBS.bin
