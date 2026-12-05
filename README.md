@@ -1,6 +1,6 @@
 # ITG Dedicab Subwoofer LED Upgrade (`itg_subs`)
 
-Non-destructive, 3D-printed addressable RGBW LED replacement for the stock 3kV subwoofer neon tubes on an **In The Groove (ITG2) dedicated arcade cabinet**.
+Non-destructive, 3D-printed addressable RGBW LED replacement for the stock high-voltage subwoofer neon tubes on an **In The Groove (ITG2) dedicated arcade cabinet**.
 
 > [!CAUTION]
 > **DISCLAIMER — PROCEED STRICTLY AT YOUR OWN RISK**
@@ -12,7 +12,7 @@ Non-destructive, 3D-printed addressable RGBW LED replacement for the stock 3kV s
 > **CRITICAL HIGH-VOLTAGE & MAINS AC HAZARDS:**
 > - **Unplug the cabinet from wall power** before opening any rear or interior access panels.
 > - **Internal CRT Hazard (if still installed):** Any internal CRT monitor (anode cap, HV lead, flyback transformer, yoke, and neck board) can retain a **lethal electrical charge even after the cabinet is unplugged**. Stay completely clear of the CRT assembly, and never service a CRT chassis without proper discharge procedures.
-> - **Stock ~3kV Neon Transformer Hazard:** Stock ITG cabinets house a **~3,000V (3kV) electronic neon transformer** (e.g., `NEONLITE` or equivalent) feeding thick white HV leads to the subwoofer tubes. Never touch the transformer outputs or white HV leads while powered. When retiring the neon tubes, **reversibly disconnect and safely cap the AC mains input** to the neon transformer so it is never powered unloaded.
+> - **Stock High-Voltage Neon Transformer Hazard:** Stock ITG cabinets house a **high-voltage electronic neon transformer** (e.g., `NEONLITE` or equivalent) feeding high-voltage leads to the subwoofer neon lights. Never touch the transformer outputs or HV leads while powered. When retiring the neon tubes, **reversibly disconnect and safely cap the AC mains input** to the neon transformer so it is never powered unloaded.
 > - **110–120V AC (US) Assumption — NOT 220–240V:** The AC power wiring notes and optional US power strip listed in this guide assume a **US 110–120V AC** cabinet mains circuit — **not** 220–240V (such as many Pump It Up / non-US cabinets or step-up transformer circuits). Always verify your cabinet's AC voltage with a multimeter before connecting any power strip or power supply, and use properly voltage-rated hardware for your region and cabinet.
 
 ---
@@ -121,7 +121,7 @@ flowchart LR
     OPTO -->|"VCC -> 3.3V<br/>OUT -> IO33<br/>GND -> GND"| CTRL
 ```
 
-1. **Disconnect stock neon power first:** Unplug cabinet mains, confirm power is off, and reversibly disconnect + cap the AC feed going into the stock ~3kV neon transformer.
+1. **Disconnect stock neon power first:** Unplug cabinet mains, confirm power is off, and reversibly disconnect + cap the AC feed going into the stock high-voltage neon transformer.
 2. **Isolate the 12V bass neon signal via `PC817`:**
    - **Input side (12V cab side):** Tap the BrokeIO / JAMMA 12V neon output to `PC817 INPUT +` / `INPUT -`. *(Verify the PC817's onboard indicator LED blinks when the game drives the bass neon output.)*
    - **Output side (3.3V ESP32 side):** Connect `VCC` → `3.3V`, `OUT` → `IO33`, and `GND` → `GND` on the `GL-C-016WL-D`. *(The PC817 pulls `IO33` LOW when the 12V neon signal is ON, matching `activeLow = true` in WLED.)*
