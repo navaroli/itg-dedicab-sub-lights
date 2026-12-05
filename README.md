@@ -9,6 +9,9 @@ Non-destructive, 3D-printed addressable RGBW LED replacement for the stock high-
 >
 > **You proceed entirely at your own risk and are solely responsible for any personal injury, electric shock, fire, property damage, or irreversible damage to yourself, your arcade cabinet, PC, I/O hardware, or electronics.** If you are not comfortable working safely around mains AC and high-voltage arcade hardware, do **not** attempt this modification.
 >
+> **CABINET VARIATION NOTICE:**
+> - While this design, wiring, and install process worked on my specific ITG dedicab, **your cabinet may differ**—especially on second-hand machines where previous owners may have installed aftermarket parts (e.g., replacement CRT/LCD monitors, different power supplies, modified wiring harnesses, or non-stock lighting/speakers). Always inspect and verify your own cabinet's physical clearances, wiring, and voltages before installing anything.
+>
 > **CRITICAL HIGH-VOLTAGE & MAINS AC HAZARDS:**
 > - **Unplug the cabinet from wall power** before opening any rear or interior access panels.
 > - **Internal CRT Hazard (if still installed):** Any internal CRT monitor (anode cap, HV lead, flyback transformer, yoke, and neck board) can retain a **lethal electrical charge even after the cabinet is unplugged**. Stay completely clear of the CRT assembly, and never service a CRT chassis without proper discharge procedures.
